@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>weal Birthday Gift</title>
+    <title>Document</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
 
@@ -214,17 +214,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 1.1rem/1.75 "Source
     >
 </audio>
   <h1 class="name" lang="ar" dir="rtl">وائل</h1>
-  <p class="sub" id="sub">Something is waiting for you on December 1</p>
-  <ul class="clock" id="clock" >
-    <li ><b id="d">5</b><span>days</span></li>
-    <li ><b id="h" >1</b><span>hours</span></li>
-    <li ><b id="m">44</b><span>minutes</span></li>
-    <li ><b id="s">14</b><span>seconds</span></li>
-  </ul>
-  <button class="open" id="open" disabled="">Your card opens on December 1</button>
-  <button class="open ghost" id="peek" hidden>Preview the card (only you see this)</button>
+  
 </section>
-<section id="card" hidden="">
+<section id="card" >
   <h2> <bdi lang="ar">وائل</bdi></h2>
   <p class="cap" lang="ar" dir="rtl">بديت معاك حكاية 
 <article class="step"><div class="shot"><img loading="lazy" decoding="async" src="assets/media/images/image.png" alt=""></div> </p></article><p class="cap" lang="ar" dir="rtl" >..وأجمل حكاية</p>
@@ -767,60 +759,7 @@ const Music = {
 // Initialize music controls
 Music.init();
 
-    (function(){
-  var MONTH = 11, DAY = 1,year=2026; // December 1 (month is 0-based)
-  var $ = function(id){ return document.getElementById(id); };
-  function span(){
-    var n = new Date(), y = n.getFullYear();
-    var start = new Date(y, MONTH, DAY), end = new Date(y, MONTH, DAY + 1);
-    var today = n >= start && n < end;
-    if (n >= end) start = new Date(y , MONTH, DAY);
-    return { now: n, start: start, today: today };
-  }
-  var peek = false;
-  function unlocked(){ return span().today || peek || location.hash === "#preview"; }
-  function tick(){
-    var w = span();
-    if (w.today) { $("clock").hidden = true; $("sub").textContent = "It’s today."; }
-    else {
-      var t = Math.max(0, Math.floor((w.start - w.now) / 1000));
-      $("d").textContent = Math.floor(t / 86400);
-      $("h").textContent = Math.floor(t % 86400 / 3600);
-      $("m").textContent = Math.floor(t % 3600 / 60);
-      $("s").textContent = t % 60;
-      
-      
-
-    }
-    var b = $("open");
-    if (unlocked()) { if (!$("card").classList.contains("on")) { b.disabled = false; b.textContent = "Open your card"; } }
-    else b.disabled = true;
-  }
-  $("open").addEventListener("click", function(){
-    if (!unlocked()) return;
-    var c = $("card");
-    c.hidden = false; c.classList.add("on");
-    this.hidden = true;
-    c.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-  $("peek").addEventListener("click", function(){ peek = true; tick(); $("open").click(); });
-  if (window.claude && claude.use) {
-    claude.use("user").then(function(u){ return u ? u.isOwner() : false; })
-      .then(function(o){ if (o) $("peek").hidden = false; }).catch(function(){});
-  }
-  window.addEventListener("hashchange", tick);
-  tick(); setInterval(tick, 1000);
-
-  document.documentElement.classList.add("js");
-  var steps = document.querySelectorAll(".step");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    steps.forEach(function(s){ io.observe(s); });
-  } else steps.forEach(function(s){ s.classList.add("in"); });
-})();
-
+ 
 const AFFECTION = [{ shape: "square", color: "#168BFF" },
     { shape: "rectangle", color: "#20D6A0" },
     { shape: "triangle", color: "#C0C8D2" },
