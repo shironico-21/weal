@@ -768,13 +768,13 @@ const Music = {
 Music.init();
 
     (function(){
-  var MONTH = 11, DAY = 1; // December 1 (month is 0-based)
+  var MONTH = 11, DAY = 1,year=2026; // December 1 (month is 0-based)
   var $ = function(id){ return document.getElementById(id); };
   function span(){
     var n = new Date(), y = n.getFullYear();
     var start = new Date(y, MONTH, DAY), end = new Date(y, MONTH, DAY + 1);
     var today = n >= start && n < end;
-    if (n >= end) start = new Date(y + 1, MONTH, DAY);
+    if (n >= end) start = new Date(y , MONTH, DAY);
     return { now: n, start: start, today: today };
   }
   var peek = false;
